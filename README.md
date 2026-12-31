@@ -8,6 +8,7 @@ It holds a way of working, not anyone's projects:
 |---|---|
 | [The flow](how-to/ask-once-then-build.md) | Think first, ask every question once, then build to the end |
 | [How the agent thinks](thinking/how-the-agent-thinks.md) | Working habits that came out of real mistakes |
+| [Ready skills](skills/README.md) | Skills you can copy, and links to good ones by others |
 | [Skills](skills/AGENTS.md) | How to pick, test and improve agent skills without drowning in them |
 | [How-to](how-to/AGENTS.md) | Answering, solving, finishing, using helpers, reviewing |
 | [Templates](_templates/) | A problem, a job, a project |
@@ -46,4 +47,4 @@ These notes guide an agent; they do not force it. A rule that must never be brok
 
 ## Credits
 
-The folders-as-routing idea follows Interpretable Context Methodology (Van Clief and McDermott, [arXiv:2603.16021](https://arxiv.org/abs/2603.16021)). Some ideas come from [pstack and other Cursor plugins](https://github.com/cursor/plugins), [Superpowers](https://github.com/obra/superpowers), [autoresearch](https://github.com/karpathy/autoresearch), [llm-council](https://github.com/karpathy/llm-council) and [DemoLab](https://github.com/google-gemini/demolab). No third-party skill or code is copied into this repository.
+The folders-as-routing idea follows Interpretable Context Methodology (Van Clief and McDermott, [arXiv:2603.16021](https://arxiv.org/abs/2603.16021)). Some ideas come from [pstack and other Cursor plugins](https://github.com/cursor/plugins), [Superpowers](https://github.com/obra/superpowers), [autoresearch](https://github.com/karpathy/autoresearch), [llm-council](https://github.com/karpathy/llm-council) and [DemoLab](https://github.com/google-gemini/demolab). One skill, `create-verification-skill`, is adapted from pstack under the MIT license kept in its folder. No other third-party skill or code is copied here.

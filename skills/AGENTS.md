@@ -2,6 +2,7 @@
 
 | If you need | Open |
 |---|---|
+| skills you can copy | [the skills](README.md) |
 | how we keep skills | [how we manage skills](how-we-manage-skills.md) |
 | a skill for a job | [skills by task](skills-by-task.md) |
 | before using a skill | [skill lessons](skill-lessons.md) |
