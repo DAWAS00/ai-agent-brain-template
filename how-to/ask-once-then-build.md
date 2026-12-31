@@ -5,7 +5,7 @@ All questions come first, in one message. Then the work runs to the end without 
 <!-- flow:start -->
 ## First, every time: how the work flows
 
-1. **Read.** The request, these instructions, and what the task needs. Never ask what the files can answer.
+1. **Read.** The request, these instructions, and what the task needs. Never ask what the files can answer. Making something new that `<BRAIN>` has nothing on? First check the template for updates: `<BRAIN>/how-to/check-for-updates.md`.
 2. **Think the flow through** before touching anything: the goal, what "finished" means, the steps in order, what could go wrong, and how each step will be checked.
 3. **Ask once.** Every question for the whole job in one message, each with a suggested answer, including any step that will need a yes. Nothing important unclear? Ask nothing and start.
 4. **Build to the end.** Show the flow in a few lines, then do all of it. No "shall I continue?".

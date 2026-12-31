@@ -20,3 +20,4 @@ The shared memory for people and AI agents. Projects stay in their own folders.
 4. Solved something that could happen again? Write it in [problems](problems/AGENTS.md) before you finish.
 5. No passwords, keys, email addresses or client data.
 6. After a change, run `python -I _tools/check.py`.
+7. Making something new that nothing here covers? [Check the template for updates](how-to/check-for-updates.md) first.

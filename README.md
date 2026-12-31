@@ -11,6 +11,7 @@ It holds a way of working, not anyone's projects:
 | [Ready skills](skills/README.md) | Skills you can copy, and links to good ones by others |
 | [Skills](skills/AGENTS.md) | How to pick, test and improve agent skills without drowning in them |
 | [How-to](how-to/AGENTS.md) | Answering, solving, finishing, using helpers, reviewing |
+| [Update check](how-to/check-for-updates.md) | Looks in this template for something new before building what your brain does not know |
 | Templates | A [problem](_templates/problem.md), a [job](_templates/job.md), a [project](_templates/project/AGENTS.md) |
 | [One check](_tools/check.py) | Broken links and things that look like secrets |
 
@@ -104,6 +105,7 @@ Work as you normally do. These requests use the notes directly:
 | to add a project | "Add this project to the brain. Read it, change nothing in it." |
 | to keep a lesson | "Finish the work: save what we learned." |
 | to check old lessons | "Review what we know." |
+| what the template added | "Check the template for updates." |
 
 **What fills up over time**
 
@@ -116,7 +118,16 @@ Work as you normally do. These requests use the notes directly:
 - Run `python -I _tools/check.py` after changes. It finds broken links and things that look like secrets. It cannot find everything, so never put passwords, keys, email addresses or client data in.
 - Now and then, do a [review round](how-to/review-what-we-know.md), so wrong lessons do not stay.
 - Commit and push your private copy to back it up and to use it on another computer.
-- A copy made from a template does not receive later changes by itself. Copy the new files over if you want them.
+
+**Updates from this template**
+
+Your copy does not receive later changes by itself, so your agent looks for them: before it makes something new that your brain has nothing on, it runs the [update check](how-to/check-for-updates.md). You can run it yourself:
+
+```
+python -I _tools/updates.py
+```
+
+It needs git. It only downloads, and nothing is copied into your brain without your yes. Read what you take: a skill or note from the internet tells your agent what to do. If you made your copy before this was added, copy `_tools/updates.py` and `how-to/check-for-updates.md` over by hand, and paste the flow into your global file again.
 
 ## The idea in one picture
 
