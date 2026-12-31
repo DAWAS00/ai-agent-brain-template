@@ -5,7 +5,7 @@ description: Turn a real website or web app into a vertical promo reel (Instagra
 
 # Site to Reel
 
-Make a short vertical film about a website using the website itself: real pages, real clicks, real states. Every frame is drawn by one canvas renderer as a pure function of time, then captured offline and encoded. This skill is the workflow distilled from a real reel. Build each product's scene list from that product, not from an earlier film. The template defaults to Arabic captions (right to left); change `captionLanguage`, `direction`, fonts and voice in `brand.json` for another language.
+Make a short vertical film about a website using the website itself: real pages, real clicks, real states. Every frame is drawn by one canvas renderer as a pure function of time, then captured offline and encoded. This skill is the workflow distilled from a real reel. Build each product's scene list from that product, not from an earlier film. The template defaults to English (left to right) with installed fonts; change `captionLanguage`, `direction`, fonts and voice in `brand.json` for another language.
 
 **Load alongside:**
 - `video-director` for the craft principles and its `scripts/check_timeline.py` and `scripts/qa_video.py`.
@@ -115,7 +115,7 @@ CLI -s=render --raw run-code --filename=tools/shot-storyboard.js
 python -X utf8 tools/make_vo.py && python -X utf8 tools/build_timelines.py && python -X utf8 tools/make_audio.py && python -X utf8 tools/make_srt.py
 ```
 
-On Windows, run Python as `python -X utf8` with `PYTHONIOENCODING=utf-8`, or Arabic output will break.
+On Windows, run Python as `python -X utf8` with `PYTHONIOENCODING=utf-8`, or non-Latin text will break.
 
 ## Review loop
 

@@ -4,14 +4,14 @@
   "wordmark": "Brand Name.",
   "wordmarkIcon": "iconBrand",
   "creator": {
-    "primary": "CREATOR NAME IN THE CAPTION LANGUAGE",
-    "secondary": "Creator Name",
+    "primary": "Creator Name",
+    "secondary": "",
     "credit": "Made by Creator Name"
   },
   "publicUrl": "example.com",
   "localUrl": "http://127.0.0.1:4321",
-  "direction": "rtl",
-  "captionLanguage": "ar",
+  "direction": "ltr",
+  "captionLanguage": "en",
   "palette": {
     "paper": "#f5f1e7",
     "ink": "#23282a",
@@ -22,12 +22,9 @@
     "accentMeaning": "action rings mark a user action (Copy, Save); accent marks what to look at"
   },
   "fonts": {
-    "script": { "family": "Dubai", "files": [
-      { "url": "assets/fonts/DUBAI-MEDIUM.TTF", "weight": 500 },
-      { "url": "assets/fonts/DUBAI-BOLD.TTF", "weight": 700 } ] },
-    "latin": { "family": "Cormorant Garamond", "files": [
-      { "url": "assets/fonts/cormorant-garamond-latin-500-normal.woff2", "weight": 500 },
-      { "url": "assets/fonts/cormorant-garamond-latin-600-normal.woff2", "weight": 600 } ] }
+    "_help": "script = hook and captions; latin = names, URL and tags. Installed fonts need no files. To ship your own, add {\"url\": \"assets/fonts/x.woff2\", \"weight\": 700} to files.",
+    "script": { "family": "Arial", "files": [] },
+    "latin": { "family": "Georgia", "files": [] }
   },
   "claims": [
     "Only facts the brief or the site itself states, one per line"
@@ -37,8 +34,8 @@
   ],
   "voice": {
     "engine": "edge-tts",
-    "voice": "ar-JO-TaimNeural",
-    "rate": "+8%",
+    "voice": "en-US-AriaNeural",
+    "rate": "+0%",
     "disclosure": "AI-generated narrator voice. Not the creator."
   },
   "safeArea": { "x": [90, 990], "y": [200, 1500], "captionBand": [1300, 1500] }

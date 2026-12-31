@@ -8,7 +8,7 @@ Copy a folder into your tool's skill folder (`~/.claude/skills`, or `~/.agents/s
 | [solve-a-problem](solve-a-problem/SKILL.md) | Real cause, proof, written lesson | Our working steps; new as a packaged skill |
 | [render-review](render-review/SKILL.md) | Says why a 3D render looks fake and what to fix first. Needs Python with numpy and Pillow | A few sessions. Not yet compared against a review without it |
 | [video-director](video-director/SKILL.md) | Directs and checks short videos written as code. Its scripts check the timeline and the rendered file. The video check needs ffmpeg, numpy and Pillow | A few sessions, including a real promo reel. Includes its eval cases |
-| [site-to-reel](site-to-reel/SKILL.md) | Turns a real website into a vertical promo reel. Needs playwright-cli, ffmpeg, Python with numpy and Pillow, and `video-director` | Used for one real reel. This copy has no worked example and has not been run since |
+| [site-to-reel](site-to-reel/SKILL.md) | Turns a real website into a vertical promo reel. Needs playwright-cli, ffmpeg, Python with numpy and Pillow, and `video-director` | Used for one real reel. English by default. This copy has no worked example; test frames render, but no full video has been made with it |
 | [create-verification-skill](create-verification-skill/SKILL.md) | Gives a project a written way to prove it works | A couple of sessions. Adapted from pstack by Lauren Tan, MIT, [license](create-verification-skill/LICENSE) |
 
 ## Our own, in its own repository

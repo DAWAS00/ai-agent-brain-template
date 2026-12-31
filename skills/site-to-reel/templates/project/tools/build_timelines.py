@@ -110,7 +110,7 @@ def reel():
     ]
     texts = [
         # hook: legible from frame 0, >= 84 px, >= 7:1, inside x 90-990; box = [x, y, w, h] for qa_video
-        {"id": "hook", "role": "hook", "type": "script", "text": "HOOK IN THE CAPTION LANGUAGE",
+        {"id": "hook", "role": "hook", "type": "script", "text": "Your hook here",
          "from": 0.0, "to": 2.6, "px": 88, "weight": 700, "y": 330, "box": [90, 245, 900, 120]},
         # the public URL early too (by 3 s), not only at the end
         {"id": "url-early", "role": "cta", "type": "tag", "text": BRAND["publicUrl"],
@@ -139,7 +139,7 @@ def ad():
          "beats": {"wordmark": 12.0, "url": 13.2}},
     ]
     texts = [
-        {"id": "hook", "role": "hook", "type": "script", "text": "SHORT HOOK", "from": 0.0, "to": 2.5,
+        {"id": "hook", "role": "hook", "type": "script", "text": "Short hook", "from": 0.0, "to": 2.5,
          "px": 92, "weight": 700, "y": 360, "box": [90, 270, 900, 125]},
         {"id": "cta-url", "role": "cta", "draw": False, "text": BRAND["publicUrl"], "from": 13.2, "to": dur, "px": 66, "box": [190, 1228, 700, 120]},
     ]

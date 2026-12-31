@@ -11,7 +11,7 @@
    - Never clone or imitate a real person's voice.
 3. **Music and captions only.** This is fine for muted autoplay.
 
-**TTS engine.** Use `edge-tts`, Microsoft's neural voices. It's free, but it needs `pip install edge-tts` and an internet connection, and it sends only the script text to Microsoft. Check what's installed first: on Windows, SAPI and OneCore voices often have no Arabic. Ask before installing, and let the user pick the voice. For Jordanian/Levantine scripts the options are `ar-JO-TaimNeural` (male) and `ar-JO-SanaNeural` (female). `--list-voices` shows the rest.
+**TTS engine.** Use `edge-tts`, Microsoft's neural voices. It's free, but it needs `pip install edge-tts` and an internet connection, and it sends only the script text to Microsoft. Check what's installed first: on Windows, SAPI and OneCore voices often have no Arabic. Ask before installing, and let the user pick the voice. The template uses `en-US-AriaNeural`. For Arabic, for example, `ar-JO-TaimNeural` (male) and `ar-JO-SanaNeural` (female). `--list-voices` shows the rest.
 
 ## Fitting VO to an approved picture (`tools/make_vo.py`)
 

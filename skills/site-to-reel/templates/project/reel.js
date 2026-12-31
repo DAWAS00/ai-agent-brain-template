@@ -61,7 +61,7 @@
     const p = TL.palette;
     // accent = "look here" (underlines, dots); action = a user action (rings on Copy / Save)
     C = { paper: p.paper, ink: p.ink, accent: p.accent, deep: p.accentDeep, action: p.action, card: p.card || '#fbf9f3' };
-    F = { script: B.fonts.script.family, latin: B.fonts.latin.family, dir: B.direction || 'rtl' };
+    F = { script: B.fonts.script.family, latin: B.fonts.latin.family, dir: B.direction || 'ltr' };
     for (const fam of [B.fonts.script, B.fonts.latin]) {
       for (const f of fam.files) {
         const face = new FontFace(fam.family, `url(${f.url})`, { weight: String(f.weight) });
@@ -137,6 +137,9 @@
     ctx.direction = 'ltr';
     ctx.textAlign = 'left';
     ctx.font = `500 ${size}px "${F.latin}"`;
+    // a long name shrinks so icon + name stay inside x 90-990
+    const need = ctx.measureText(B.wordmark).width + (IMG.wordmarkIcon ? size * 0.76 : 0);
+    if (need > 900) { size *= 900 / need; ctx.font = `500 ${size}px "${F.latin}"`; }
     const tw = ctx.measureText(B.wordmark).width;
     const ic = IMG.wordmarkIcon ? size * 0.56 : 0, gap = IMG.wordmarkIcon ? size * 0.2 : 0;
     const x0 = cx - (ic + gap + tw) / 2;
@@ -146,7 +149,7 @@
     ctx.restore();
   }
 
-  // caption-language text (Arabic by default) is drawn as a whole shaped phrase, never per character
+  // caption-language text is drawn as a whole shaped phrase, never per character
   function script(text, x, y, px, weight, color, alpha = 1) {
     ctx.save();
     ctx.globalAlpha *= alpha;
@@ -432,7 +435,9 @@
   function drawCreator(s, t) {
     const a = outCubic(prog(t, s.start + 0.1, s.start + 0.6));
     const b = outCubic(prog(t, s.start + 0.25, s.start + 0.75));
-    script(s.creator.primary, W / 2, 860 + (1 - a) * 24, 132, 700, C.ink, a);
+    ctx.font = `700 132px "${F.script}"`;
+    const size = Math.min(132, Math.floor(132 * 900 / ctx.measureText(s.creator.primary).width));
+    script(s.creator.primary, W / 2, 860 + (1 - a) * 24, size, 700, C.ink, a);
     latin(s.creator.secondary, W / 2, 968 + (1 - b) * 20, 60, 500, C.deep, b);
     const p = outCubic(prog(t, s.start + 0.5, s.start + 0.9));
     if (p > 0) {

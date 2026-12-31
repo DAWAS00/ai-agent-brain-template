@@ -12,7 +12,7 @@
 - **Muted autoplay:** the hook text and the public URL are legible by 3 s with sound off. Check `hook_sheet.jpg` from qa_video: from those tiles alone you should be able to say what the film is and what to do.
 - **CTA wording:**
   - Links in organic Reels aren't tappable, and Reels have no description.
-  - Say "visit the site" ("زور الموقع وجرّبه") and show the URL. Don't say "link in the description".
+  - Say "visit the site" and show the URL. Don't say "link in the description".
   - "Open the link" fits only a paid ad with a button.
 - **Cover** (`out/cover/`):
   - Instagram shows a 3:4 centre crop (1080×1440, y 240–1680) on the profile grid.
@@ -26,5 +26,5 @@
   ffmpeg -i out/cover/reel-cover.png -vf "crop=1080:1440:0:240" out/cover/reel-cover-grid-preview-3x4.png
   ffmpeg -i out/cover/reel-cover.png -q:v 2 out/cover/reel-cover.jpg
   ```
-- **AI label:** if the narrator is TTS, tell the user to mark the post as containing AI-generated audio, or to add a caption line such as "التعليق الصوتي مولّد بالذكاء الاصطناعي".
+- **AI label:** if the narrator is TTS, tell the user to mark the post as containing AI-generated audio, or to add a caption line such as "The voiceover is AI-generated".
 - **Posting:** always the user's job. Never upload or schedule for them.

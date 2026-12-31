@@ -64,8 +64,8 @@ for i, s in enumerate(TL["scenes"]):
 
 fonts = BR.get("fonts", {})
 sf, lf = fonts.get("script", {}), fonts.get("latin", {})
-face = lambda fam, alias: (f"@font-face {{ font-family: {alias}; src: url(../{fam['files'][0]['url']}); }}" if fam.get("files") else "")
-direction = BR.get("direction", "rtl")
+face = lambda fam, alias: (f"@font-face {{ font-family: {alias}; src: url(../{fam['files'][0]['url']}); }}" if fam.get("files") else f"@font-face {{ font-family: {alias}; src: local('{fam.get('family', 'Arial')}'); }}")
+direction = BR.get("direction", "ltr")
 page = f"""<!doctype html><html><head><meta charset="utf-8"><style>
 {face(sf, 'Script')}
 {face(lf, 'Latin')}

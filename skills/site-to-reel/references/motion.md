@@ -15,7 +15,7 @@ Everything here is implemented in `templates/project/reel.js`, driven by `timeli
 |---|---|---|
 | `scatter` | Three preview cards on torn paper, plus optional abstract browser tabs. Cards stagger in, then either align into a column (`alignAt`) or gather to the centre (`gatherAt`). | `variant: cards\|tabs`, `cards[]`, `tabs[]` |
 | `ui` | A real capture on a torn-paper page, framed by the camera, with callouts and real state swaps. | `img`, `cam[]`, `callouts[]`, `swaps[]` |
-| `creator` | Name in the caption language, a Latin name under it, and a drawn accent stroke. | `creator {primary, secondary}` |
+| `creator` | Name, an optional second line under it (such as the name in another script), and a drawn accent stroke. | `creator {primary, secondary}` |
 | `cta` | The end card. | `cta {creator, line, overlay, url}` |
 
 Every scene has `start`, `transitionOut {type, dur, why}` (except the last), `beats`, `action` and `source`. `end` and `frames` are derived from the next scene's start.
