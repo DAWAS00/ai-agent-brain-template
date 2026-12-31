@@ -1,4 +1,8 @@
 __pycache__/
-.obsidian/
+# Obsidian: the vault settings are shared, your window layout and plugins are not
+.obsidian/workspace*.json
+.obsidian/plugins/
+.obsidian/community-plugins.json
+.trash/
 *.log
 .env*

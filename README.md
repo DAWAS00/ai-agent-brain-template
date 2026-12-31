@@ -1,6 +1,6 @@
 # A shared brain for AI coding agents
 
-A folder of plain Markdown notes that any AI agent can read before it works and add to after it works. An agent forgets everything between chats. This folder does not.
+An [Obsidian](https://obsidian.md) vault of plain Markdown notes that any AI agent can read before it works and add to after it works. An agent forgets everything between chats. This folder does not.
 
 It holds a way of working, not anyone's projects:
 
@@ -11,8 +11,16 @@ It holds a way of working, not anyone's projects:
 | [Ready skills](skills/README.md) | Skills you can copy, and links to good ones by others |
 | [Skills](skills/AGENTS.md) | How to pick, test and improve agent skills without drowning in them |
 | [How-to](how-to/AGENTS.md) | Answering, solving, finishing, using helpers, reviewing |
-| [Templates](_templates/) | A problem, a job, a project |
+| Templates | A [problem](_templates/problem.md), a [job](_templates/job.md), a [project](_templates/project/AGENTS.md) |
 | [One check](_tools/check.py) | Broken links and things that look like secrets |
+
+## Open it in Obsidian
+
+1. Get your copy onto your computer (clone it, or download the ZIP and unpack it).
+2. In Obsidian choose **Open folder as vault** and pick the folder.
+3. Start at [Home](Home.md).
+
+The settings come with it: links stay ordinary Markdown so they also work on GitHub and for agents, `_templates` is set as the templates folder, and the graph is coloured by folder. No community plugins are included. Obsidian is optional: agents only need the files.
 
 ## Start in five minutes
 

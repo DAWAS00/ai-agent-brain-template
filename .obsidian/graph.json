@@ -1,0 +1,10 @@
+{
+  "search": "-path:_templates -path:evals -file:CLAUDE",
+  "colorGroups": [
+    { "query": "path:how-to", "color": { "a": 1, "rgb": 4698852 } },
+    { "query": "path:thinking", "color": { "a": 1, "rgb": 9399695 } },
+    { "query": "path:skills", "color": { "a": 1, "rgb": 1204560 } },
+    { "query": "path:problems", "color": { "a": 1, "rgb": 12079164 } },
+    { "query": "path:projects", "color": { "a": 1, "rgb": 14248789 } }
+  ]
+}
