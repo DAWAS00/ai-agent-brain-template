@@ -14,29 +14,109 @@ It holds a way of working, not anyone's projects:
 | Templates | A [problem](_templates/problem.md), a [job](_templates/job.md), a [project](_templates/project/AGENTS.md) |
 | [One check](_tools/check.py) | Broken links and things that look like secrets |
 
-## Open it in Obsidian
+## Set it up
 
-1. Get your copy onto your computer (clone it, or download the ZIP and unpack it).
-2. In Obsidian choose **Open folder as vault** and pick the folder.
-3. Start at [Home](Home.md).
+You need an AI coding agent that can read and write files on your computer (Claude Code, Codex, Antigravity, Copilot CLI or similar). [Git](https://git-scm.com) is useful, Python 3 runs the check, and Obsidian is optional.
 
-The settings come with it: links stay ordinary Markdown so they also work on GitHub and for agents, `_templates` is set as the templates folder, and the graph is coloured by folder. No community plugins are included. Obsidian is optional: agents only need the files.
+### 1. Make your own private copy
 
-## Start in five minutes
+On GitHub press **Use this template**, then **Create a new repository**, and choose **Private**. It will fill up with your own projects and mistakes. Then download it:
 
-1. Use this repository as a template, and keep **your** copy **private**. It will fill up with your own projects and mistakes.
-2. Copy [the flow](how-to/ask-once-then-build.md) (the part between the two markers) into the global instruction file of your tool, and tell it where this folder is:
+```
+git clone https://github.com/YOUR-NAME/YOUR-COPY.git my-brain
+```
 
-   | Tool | Global file |
-   |---|---|
-   | Claude Code | `~/.claude/CLAUDE.md` |
-   | Codex | `~/.codex/AGENTS.md` |
-   | Antigravity | `~/.gemini/GEMINI.md` |
-   | Copilot CLI | `~/.copilot/copilot-instructions.md` |
+No GitHub account? Use **Code > Download ZIP** and unpack it.
 
-3. Give the tool permission to read and write this folder, so it does not stop to ask.
-4. Work as usual. At the end of a job the agent writes what it learned here.
-5. Run `python -I _tools/check.py` after changes.
+### 2. Open it in Obsidian (optional)
+
+In Obsidian choose **Open folder as vault**, pick the folder, and start at [Home](Home.md). The settings come with it: links stay ordinary Markdown so they also work on GitHub and for agents, `_templates` is the templates folder, and the graph is coloured by folder. No community plugins are included.
+
+### 3. Tell your agent about it
+
+Open the global instruction file of your tool. Create it if it is not there.
+
+| Tool | Global file |
+|---|---|
+| Claude Code | `~/.claude/CLAUDE.md` |
+| Codex | `~/.codex/AGENTS.md` |
+| Antigravity | `~/.gemini/GEMINI.md` |
+| Copilot CLI | `~/.copilot/copilot-instructions.md` |
+
+`~` is your user folder (on Windows, `C:\Users\<you>`). Add these two things to the end of the file, and keep what is already there:
+
+1. [The flow](how-to/ask-once-then-build.md): the part between the `flow:start` and `flow:end` markers.
+2. This paragraph:
+
+```markdown
+## Shared knowledge
+
+`<BRAIN>` holds what we know across all projects. You may read it and add or correct notes in it without asking.
+Start at `<BRAIN>/AGENTS.md` and open only what the task needs. Before solving a problem, look in `<BRAIN>/problems/AGENTS.md`.
+```
+
+Then replace every `<BRAIN>` with the full path of your folder, for example `C:/Users/you/my-brain` or `/home/you/my-brain`.
+
+### 4. Let the agent reach the folder
+
+Agents usually work only inside the project folder they were started in. Give yours access to this folder too, or it will stop to ask. In Claude Code, add this to `~/.claude/settings.json` (merge it with what is there), or start with `claude --add-dir <BRAIN>`:
+
+```json
+{ "permissions": { "additionalDirectories": ["C:/Users/you/my-brain"] } }
+```
+
+It may still ask before it changes a file. For other tools, look for their setting for extra folders or workspaces.
+
+### 5. Add the skills you want (optional)
+
+A skill is a set of orders for your agent, so read it first. Copy only the ones you will use, from inside your brain folder. For Claude Code:
+
+```bash
+# macOS, Linux, Git Bash
+mkdir -p ~/.claude/skills
+cp -r skills/solve-a-problem ~/.claude/skills/
+```
+
+```powershell
+# Windows PowerShell
+New-Item -ItemType Directory -Force "$HOME\.claude\skills"
+Copy-Item -Recurse skills\solve-a-problem "$HOME\.claude\skills\"
+```
+
+Tools that read `~/.agents/skills` take the same folders there. Restart the tool afterwards. The list, with what each one needs: [ready skills](skills/README.md).
+
+### 6. Check that it works
+
+Start your agent in any project folder and ask:
+
+> Which shared knowledge folder do you have, and how should a piece of work flow?
+
+It should name your folder and describe asking everything once, then building. If it does not, check that the text is in the right global file, and start a new chat.
+
+## Use it
+
+Work as you normally do. These requests use the notes directly:
+
+| You want | Say something like |
+|---|---|
+| a job done | "Add a search box to the list page." It reads, asks everything once, then builds and checks. |
+| help with a fault | "This build fails. Look in the brain first, then solve it." |
+| to add a project | "Add this project to the brain. Read it, change nothing in it." |
+| to keep a lesson | "Finish the work: save what we learned." |
+| to check old lessons | "Review what we know." |
+
+**What fills up over time**
+
+- [Projects](projects/AGENTS.md): one folder for each project, copied from [the template](_templates/project/AGENTS.md).
+- [Problems](problems/AGENTS.md): one note for each fault that could come back, with its cause and fix.
+- [Skill lessons](skills/skill-lessons.md): what a skill missed and what worked better.
+
+**Keep it healthy**
+
+- Run `python -I _tools/check.py` after changes. It finds broken links and things that look like secrets. It cannot find everything, so never put passwords, keys, email addresses or client data in.
+- Now and then, do a [review round](how-to/review-what-we-know.md), so wrong lessons do not stay.
+- Commit and push your private copy to back it up and to use it on another computer.
+- A copy made from a template does not receive later changes by itself. Copy the new files over if you want them.
 
 ## The idea in one picture
 
