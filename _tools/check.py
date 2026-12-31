@@ -19,7 +19,7 @@ for f in ROOT.rglob("*"):
         continue
     text = f.read_text(encoding="utf-8", errors="replace")
     problems += [f"{rel}: looks private: {m.group(0)[:4]}..." for m in PRIVATE.finditer(text)]
-    if f.suffix == ".md":
+    if f.suffix == ".md" and "assets" not in rel.parts:  # a skill's blank templates link to files not made yet
         for target in LINK.findall(re.sub(r"```.*?```", "", text, flags=re.S)):
             path = target.split("#")[0]
             if path and not re.match(r"[a-z]+:", path) and not (f.parent / unquote(path)).exists():

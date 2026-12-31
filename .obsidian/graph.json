@@ -1,5 +1,5 @@
 {
-  "search": "-path:_templates -path:evals -file:CLAUDE",
+  "search": "-path:_templates -path:evals -path:assets -file:CLAUDE",
   "colorGroups": [
     { "query": "path:how-to", "color": { "a": 1, "rgb": 4698852 } },
     { "query": "path:thinking", "color": { "a": 1, "rgb": 9399695 } },
